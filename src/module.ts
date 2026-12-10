@@ -7,7 +7,7 @@ export default defineNuxtModule({
     configKey: 'nuxtAdvancedFetch',
     version: version,
     compatibility: {
-      nuxt: '>=3.12.0',
+      nuxt: '>=3.0.0',
     },
   },
 

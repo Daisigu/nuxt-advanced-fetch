@@ -26,6 +26,26 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+  typecheck:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Playground prepare
+        run: pnpm run dev:prepare
+
+      - name: Typecheck
+        run: pnpm run test:types
+
   test:
     runs-on: ubuntu-latest
 
@@ -45,3 +65,23 @@ jobs:
 
       - name: Test
         run: pnpm run test
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Playground prepare
+        run: pnpm run dev:prepare
+
+      - name: Build
+        run: pnpm run prepack

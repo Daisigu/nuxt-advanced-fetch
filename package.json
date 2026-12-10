@@ -1,35 +1,40 @@
 {
   "name": "nuxt-advanced-fetch",
-  "version": "2.0.0",
-  "description": "Enhances Nuxt 3 $fetch with lifecycle handlers, dynamic management, and custom fetch instances for modular API requests.",
-  "repository": "https://github.com/Daisigu/nuxt-advanced-fetch",
+  "version": "2.1.0",
+  "description": "Global and per-call interceptors for Nuxt $fetch with composable handler management, execution order control, and isolated API client instances.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Daisigu/nuxt-advanced-fetch.git"
+  },
+  "homepage": "https://github.com/Daisigu/nuxt-advanced-fetch#readme",
+  "bugs": {
+    "url": "https://github.com/Daisigu/nuxt-advanced-fetch/issues"
+  },
   "license": "MIT",
   "type": "module",
   "keywords": [
+    "nuxt",
+    "nuxt-module",
     "nuxt3",
-    "nuxt 3",
     "nuxt4",
-    "nuxt 4",
-    "nuxt module",
+    "ofetch",
     "fetch",
+    "interceptors",
     "api",
-    "plugin",
+    "http",
     "handlers",
-    "custom-fetch",
-    "modular-api",
-    "nuxt-plugin",
     "lifecycle",
-    "nuxt-api"
+    "request",
+    "response"
   ],
   "exports": {
     ".": {
-      "types": "./dist/types.d.ts",
+      "types": "./dist/types.d.mts",
       "import": "./dist/module.mjs",
-      "require": "./dist/module.cjs"
+      "require": "./dist/module.mjs"
     }
   },
-  "main": "./dist/module.cjs",
-  "types": "./dist/types.d.ts",
+  "main": "./dist/module.mjs",
   "files": [
     "dist"
   ],
@@ -50,7 +55,7 @@
   "devDependencies": {
     "@nuxt/devtools": "^1.7.0",
     "@nuxt/eslint-config": "^0.7.4",
-    "@nuxt/module-builder": "^0.8.4",
+    "@nuxt/module-builder": "^1.0.4",
     "@nuxt/schema": "^3.15.1",
     "@nuxt/test-utils": "^3.15.1",
     "@types/node": "latest",
