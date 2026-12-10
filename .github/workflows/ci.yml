@@ -80,5 +80,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Playground prepare
+        run: pnpm run dev:prepare
+
       - name: Build
         run: pnpm run prepack
