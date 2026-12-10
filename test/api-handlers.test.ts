@@ -49,4 +49,15 @@ describe('$api handler order and options', async () => {
     const order = extractJson(html, 'handler-order') as string[]
     expect(order).toEqual(['global', 'local'])
   })
+
+  it('per-call handlers do NOT replace global handlers (both run)', async () => {
+    const html = (await $fetch('/test-both-handlers')) as string
+    const calls = extractJson(html, 'handler-calls') as string[]
+    expect(calls).toEqual([
+      'global-request',
+      'local-request',
+      'global-response',
+      'local-response',
+    ])
+  })
 })
