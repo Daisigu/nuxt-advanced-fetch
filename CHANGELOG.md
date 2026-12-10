@@ -1,6 +1,32 @@
 # Changelog
 
 
+## v2.1.0
+
+### 🚀 Enhancements
+
+- Add Nuxt 4 compatibility (supports Nuxt >=3.0.0)
+- Update @nuxt/module-builder to 1.0.4
+- Add typecheck and build jobs to CI workflow
+- Add test verifying per-call handlers do not replace global handlers
+
+### 📖 Documentation
+
+- Complete README rewrite with comparison table against native $fetch and createUseFetch
+- Document ofetch hook replacement behavior (verified from v1.5.x source)
+- Document Nuxt createUseFetch hook replacement behavior (from PR#32300)
+- Add realistic auth/refresh-token interceptor example
+- Add execution order documentation
+
+### 💅 Refactors
+
+- Update package.json exports for new module-builder requirements
+- Improve package.json metadata (description, keywords, repository fields)
+
+### ❤️ Contributors
+
+- Daisigu
+
 ## v2.0.0
 
 [compare changes](https://github.com/Daisigu/nuxt-advanced-fetch/compare/v1.1.1...v2.0.0)
